@@ -6480,4 +6480,24 @@
     <string name="remote_api_revoke">Revoke</string>
     <!-- Translators: %1$s is the name of a client. -->
     <string name="remote_api_revoke_message">%1$s is disconnected and can no longer connect. This cannot be undone.</string>
+    <!-- Moto (riding) mode -->
+    <string name="moto_mode">Moto mode</string>
+    <string name="moto_mode_desc">Extra-large controls for riding, with idle auto-dim</string>
+    <string name="moto_long_press_exit">Long press to exit</string>
+    <!-- Translators: %1$d is the number of seconds until the screen dims. -->
+    <string name="moto_dim_countdown">Dims in %1$ds</string>
+    <string name="moto_dim_off">Auto-dim off</string>
+    <string name="moto_playlist_name">Riding picks</string>
+    <!-- Translators: %1$s is the playlist name. -->
+    <string name="moto_save_to_playlist">Save to \u201c%1$s\u201d</string>
+    <!-- Translators: %1$s is the playlist name. -->
+    <string name="moto_saved_to_playlist">Saved in \u201c%1$s\u201d</string>
+    <!-- Translators: %1$s is the playlist name. -->
+    <string name="moto_added_to_playlist">Saved to \u201c%1$s\u201d</string>
+    <!-- Translators: %1$s is the playlist name. -->
+    <string name="moto_removed_from_playlist">Removed from \u201c%1$s\u201d</string>
+    <string name="moto_save_failed">Could not save, please try again</string>
+    <string name="moto_like">Like</string>
+    <string name="moto_media_volume">Media volume</string>
+    <string name="moto_no_song">No song playing</string>
 </resources>

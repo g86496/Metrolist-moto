@@ -185,6 +185,7 @@ import com.metrolist.shared.constants.MinimumSongDurationSecondsKey
 import com.metrolist.shared.constants.MinimumTextScaleKey
 import com.metrolist.shared.constants.MixedPlaylistsJsonKey
 import com.metrolist.shared.constants.ModernMiniPlayerButtonsKey
+import com.metrolist.shared.constants.MotoAutoDimSecondsKey
 import com.metrolist.shared.constants.MonochromePlayerControlsKey
 import com.metrolist.shared.constants.MultilineSongTitlesKey
 import com.metrolist.shared.constants.MusicMembershipKey
@@ -494,6 +495,9 @@ class Settings(
     var showPlayerCastButton by preference(ShowPlayerCastButtonKey, true)
     var showPlayerCollapseButton by preference(ShowPlayerCollapseButtonKey, defaultShowPlayerCollapseButton)
     var showPlayerVideoButton by preference(ShowPlayerVideoButtonKey, true)
+
+    /** Idle seconds before moto mode dims the screen; 0 disables auto-dim. */
+    var motoAutoDimSeconds by preference(MotoAutoDimSecondsKey, 6)
 
     val isPlayerCastButtonVisible: Boolean
         get() = (castEnabled || deviceConnectEnabled) && showPlayerCastButton

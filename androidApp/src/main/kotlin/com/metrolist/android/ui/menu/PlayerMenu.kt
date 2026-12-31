@@ -7,6 +7,7 @@
 
 package com.metrolist.android.ui.menu
 
+import android.content.Intent
 import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -65,6 +66,7 @@ import com.metrolist.android.playback.decodableVideoHeight
 import com.metrolist.android.playback.launchSystemEqualizer
 import com.metrolist.android.ui.component.rememberMetroEqProfilePicker
 import com.metrolist.android.ui.download.rememberDownloadPermissionGate
+import com.metrolist.android.ui.player.MotoModeActivity
 import com.metrolist.shared.db.MusicDatabase
 import com.metrolist.shared.generated.resources.Res
 import com.metrolist.shared.generated.resources.action_download
@@ -79,6 +81,8 @@ import com.metrolist.shared.generated.resources.music_video_quality_auto
 import com.metrolist.shared.generated.resources.music_video_quality_resolution
 import com.metrolist.shared.generated.resources.music_video_resolution
 import com.metrolist.shared.generated.resources.music_video_resolution_current
+import com.metrolist.shared.generated.resources.moto_mode
+import com.metrolist.shared.generated.resources.moto_mode_desc
 import com.metrolist.shared.generated.resources.music_video_resolution_desc
 import com.metrolist.shared.generated.resources.percent_symbol
 import com.metrolist.shared.generated.resources.playback_speed
@@ -337,6 +341,23 @@ fun PlayerMenu(
 
                             if (extraActions.isNotEmpty()) {
                                 item { PlayerMenuActionGroup(actions = extraActions) }
+                            }
+
+                            item {
+                                PlayerMenuActionGroup(
+                                    actions =
+                                        listOf(
+                                            PlayerMenuAction(
+                                                icon = MetrolistIcons.Outlined.DirectionsCar,
+                                                title = stringResource(Res.string.moto_mode),
+                                                description = stringResource(Res.string.moto_mode_desc),
+                                                onClick = {
+                                                    context.startActivity(Intent(context, MotoModeActivity::class.java))
+                                                    onDismiss()
+                                                },
+                                            ),
+                                        ),
+                                )
                             }
 
                             item {

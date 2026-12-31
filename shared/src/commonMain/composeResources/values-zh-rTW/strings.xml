@@ -1127,4 +1127,19 @@
     <!-- Raw template tokens are not translated: the same text is inserted into the template. -->
     <!-- Support diagnostics stay in English so reports are readable across locales. -->
     <!-- Remote API (HTTP endpoints for scripts, with an optional MCP adapter for AI assistants) -->
+    <!-- Moto (riding) mode -->
+    <string name="moto_mode">騎乘模式</string>
+    <string name="moto_mode_desc">超大按鈕播放介面，閒置自動暗屏，適合騎乘時操作</string>
+    <string name="moto_long_press_exit">長按退出</string>
+    <string name="moto_dim_countdown">%1$d s 後暗屏</string>
+    <string name="moto_dim_off">暗屏關閉</string>
+    <string name="moto_playlist_name">騎乘精選</string>
+    <string name="moto_save_to_playlist">存進「%1$s」</string>
+    <string name="moto_saved_to_playlist">已存進「%1$s」</string>
+    <string name="moto_added_to_playlist">已存進「%1$s」</string>
+    <string name="moto_removed_from_playlist">已從「%1$s」移除</string>
+    <string name="moto_save_failed">存入失敗，請再試一次</string>
+    <string name="moto_like">喜歡</string>
+    <string name="moto_media_volume">媒體音量</string>
+    <string name="moto_no_song">目前沒有播放歌曲</string>
 </resources>

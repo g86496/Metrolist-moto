@@ -488,6 +488,13 @@
             android:exported="false" />
 
         <activity
+            android:name=".ui.player.MotoModeActivity"
+            android:exported="false"
+            android:launchMode="singleTop"
+            android:configChanges="screenSize|smallestScreenSize|screenLayout|orientation|keyboardHidden"
+            android:theme="@style/Theme.Metrolist" />
+
+        <activity
             android:name=".ui.screens.CrashActivity"
             android:exported="false"
             android:excludeFromRecents="true"
