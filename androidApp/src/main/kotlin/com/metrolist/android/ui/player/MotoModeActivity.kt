@@ -88,14 +88,14 @@ import com.metrolist.shared.state.SongLikeState
 import com.metrolist.shared.ui.components.images.AsyncImage
 import com.metrolist.shared.ui.icons.MetrolistIcons
 import com.metrolist.shared.utils.formatDuration
-import java.text.SimpleDateFormat
-import java.util.Date
-import java.util.Locale
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.koinInject
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
 
 /**
  * Riding mode: a full-screen, glove-friendly player with extra-large controls,
@@ -242,7 +242,9 @@ private fun MotoModeScreen(onExit: () -> Unit) {
                             ?: createStoredLocalPlaylist(database, playlistName).getOrThrow()
                     if (savedToPlaylist == true) {
                         val mapping =
-                            database.dao().playlistSongMaps(current.id)
+                            database
+                                .dao()
+                                .playlistSongMaps(current.id)
                                 .firstOrNull { it.playlistId == playlist.id }
                         if (mapping != null) {
                             removeSongFromLocalPlaylist(database, mapping).getOrThrow()
@@ -262,8 +264,7 @@ private fun MotoModeScreen(onExit: () -> Unit) {
                 .onSuccess { saved ->
                     savedToPlaylist = saved
                     Toast.makeText(context, if (saved) addedText else removedText, Toast.LENGTH_SHORT).show()
-                }
-                .onFailure { error ->
+                }.onFailure { error ->
                     if (error is PlaylistSongAlreadyPresentException) {
                         savedToPlaylist = true
                         Toast.makeText(context, addedText, Toast.LENGTH_SHORT).show()
@@ -312,8 +313,7 @@ private fun MotoModeScreen(onExit: () -> Unit) {
                                 autoDimSeconds = next
                                 Settings.shared.motoAutoDimSeconds = next
                                 interact()
-                            }
-                            .padding(horizontal = 16.dp, vertical = 10.dp),
+                            }.padding(horizontal = 16.dp, vertical = 10.dp),
                 ) {
                     Text(
                         text =
@@ -336,8 +336,7 @@ private fun MotoModeScreen(onExit: () -> Unit) {
                             .combinedClickable(
                                 onClick = { interact() },
                                 onLongClick = onExit,
-                            )
-                            .padding(horizontal = 16.dp, vertical = 10.dp),
+                            ).padding(horizontal = 16.dp, vertical = 10.dp),
                 ) {
                     Text(
                         text = stringResource(Res.string.moto_long_press_exit),
@@ -681,13 +680,15 @@ private fun MotoModeScreen(onExit: () -> Unit) {
     }
 }
 
-private fun currentClockText(): String =
-    SimpleDateFormat("HH:mm", Locale.getDefault()).format(Date())
+private fun currentClockText(): String = SimpleDateFormat("HH:mm", Locale.getDefault()).format(Date())
 
 /** The riding playlist is a local playlist, so saving never needs an account or network. */
 private suspend fun findMotoPlaylist(
     database: MusicDatabase,
     name: String,
 ): PlaylistEntity? =
-    database.dao().allPlaylists().first()
+    database
+        .dao()
+        .allPlaylists()
+        .first()
         .firstOrNull { it.name == name && it.browseId == null && it.isEditable }
