@@ -29,8 +29,8 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.systemBarsPadding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -143,6 +143,7 @@ private fun MotoModeScreen(onExit: () -> Unit) {
     var interactionNonce by remember { mutableIntStateOf(0) }
     var secondsLeft by remember { mutableIntStateOf(autoDimSeconds) }
     var dimmed by remember { mutableStateOf(false) }
+
     fun interact() {
         interactionNonce++
     }
@@ -191,8 +192,12 @@ private fun MotoModeScreen(onExit: () -> Unit) {
     }
 
     // Media volume, kept in sync with the hardware buttons by polling.
-    val audioManager = remember(context) { context.getSystemService(Context.AUDIO_SERVICE) as AudioManager }
-    val maxVolume = remember(audioManager) { audioManager.getStreamMaxVolume(AudioManager.STREAM_MUSIC).coerceAtLeast(1) }
+    val audioManager =
+        remember(context) { context.getSystemService(Context.AUDIO_SERVICE) as AudioManager }
+    val maxVolume =
+        remember(audioManager) {
+            audioManager.getStreamMaxVolume(AudioManager.STREAM_MUSIC).coerceAtLeast(1)
+        }
     var volume by remember {
         mutableIntStateOf(audioManager.getStreamVolume(AudioManager.STREAM_MUSIC))
     }
@@ -203,6 +208,7 @@ private fun MotoModeScreen(onExit: () -> Unit) {
             if (current != volume) volume = current
         }
     }
+
     fun setVolume(value: Int) {
         val target = value.coerceIn(0, maxVolume)
         audioManager.setStreamVolume(AudioManager.STREAM_MUSIC, target, 0)
@@ -256,7 +262,8 @@ private fun MotoModeScreen(onExit: () -> Unit) {
                 .onSuccess { saved ->
                     savedToPlaylist = saved
                     Toast.makeText(context, if (saved) addedText else removedText, Toast.LENGTH_SHORT).show()
-                }.onFailure { error ->
+                }
+                .onFailure { error ->
                     if (error is PlaylistSongAlreadyPresentException) {
                         savedToPlaylist = true
                         Toast.makeText(context, addedText, Toast.LENGTH_SHORT).show()
@@ -299,14 +306,14 @@ private fun MotoModeScreen(onExit: () -> Unit) {
                             .clip(RoundedCornerShape(50))
                             .background(Color(0xFF3A2E12))
                             .clickable {
-                                val next =
-                                    MotoDimOptions[
-                                        (MotoDimOptions.indexOf(autoDimSeconds) + 1).mod(MotoDimOptions.size)
-                                    ]
+                                val nextIndex =
+                                    (MotoDimOptions.indexOf(autoDimSeconds) + 1).mod(MotoDimOptions.size)
+                                val next = MotoDimOptions[nextIndex]
                                 autoDimSeconds = next
                                 Settings.shared.motoAutoDimSeconds = next
                                 interact()
-                            }.padding(horizontal = 16.dp, vertical = 10.dp),
+                            }
+                            .padding(horizontal = 16.dp, vertical = 10.dp),
                 ) {
                     Text(
                         text =
@@ -329,7 +336,8 @@ private fun MotoModeScreen(onExit: () -> Unit) {
                             .combinedClickable(
                                 onClick = { interact() },
                                 onLongClick = onExit,
-                            ).padding(horizontal = 16.dp, vertical = 10.dp),
+                            )
+                            .padding(horizontal = 16.dp, vertical = 10.dp),
                 ) {
                     Text(
                         text = stringResource(Res.string.moto_long_press_exit),
@@ -673,7 +681,8 @@ private fun MotoModeScreen(onExit: () -> Unit) {
     }
 }
 
-private fun currentClockText(): String = SimpleDateFormat("HH:mm", Locale.getDefault()).format(Date())
+private fun currentClockText(): String =
+    SimpleDateFormat("HH:mm", Locale.getDefault()).format(Date())
 
 /** The riding playlist is a local playlist, so saving never needs an account or network. */
 private suspend fun findMotoPlaylist(

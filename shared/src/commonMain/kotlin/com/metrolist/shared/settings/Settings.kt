@@ -185,8 +185,8 @@ import com.metrolist.shared.constants.MinimumSongDurationSecondsKey
 import com.metrolist.shared.constants.MinimumTextScaleKey
 import com.metrolist.shared.constants.MixedPlaylistsJsonKey
 import com.metrolist.shared.constants.ModernMiniPlayerButtonsKey
-import com.metrolist.shared.constants.MotoAutoDimSecondsKey
 import com.metrolist.shared.constants.MonochromePlayerControlsKey
+import com.metrolist.shared.constants.MotoAutoDimSecondsKey
 import com.metrolist.shared.constants.MultilineSongTitlesKey
 import com.metrolist.shared.constants.MusicMembershipKey
 import com.metrolist.shared.constants.MusicVideoCacheJsonKey
